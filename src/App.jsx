@@ -1,35 +1,68 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useState } from 'react';
+import { useChat } from './hooks/useChat';
+import Sidebar from './components/Sidebar';
+import ChatWindow from './components/ChatWindow';
+import InputBox from './components/InputBox';
+import { Menu, X } from 'lucide-react';
+import './App.css';
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const { messages, sendMessage, loading, error, clearChat, regenerateResponse } = useChat();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const handleNewChat = () => {
+    clearChat();
+    setSidebarOpen(false);
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div className="app">
+      {/* Mobile sidebar toggle */}
+      <button 
+        className="sidebar-toggle"
+        onClick={() => setSidebarOpen(!sidebarOpen)}
+      >
+        {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
+      </button>
 
-export default App
+      {/* Sidebar */}
+      <div className={`sidebar-container ${sidebarOpen ? 'open' : ''}`}>
+        <Sidebar onNewChat={handleNewChat} />
+      </div>
+
+      {/* Main chat area */}
+      <div className="main-content">
+        <div className="chat-container">
+          <ChatWindow 
+            messages={messages} 
+            loading={loading} 
+            onRegenerate={regenerateResponse}
+          />
+          
+          {error && (
+            <div className="error-message">
+              <p>Error: {error}</p>
+              <button onClick={() => window.location.reload()}>
+                Retry
+              </button>
+            </div>
+          )}
+          
+          <InputBox 
+            onSend={sendMessage} 
+            loading={loading} 
+            disabled={!!error}
+          />
+        </div>
+      </div>
+
+      {/* Sidebar overlay for mobile */}
+      {sidebarOpen && (
+        <div 
+          className="sidebar-overlay"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+    </div>
+  );
+}
