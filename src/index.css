@@ -1,0 +1,45 @@
+body, html, #root {
+  margin: 0;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  background-color: #121212;
+  color: white;
+}
+
+.sidebar-bg {
+  background-color: #202123 !important;
+}
+
+.chat-bg {
+  background-color: #343541 !important;
+}
+
+.main-bg {
+  background-color: #121212 !important;
+}
+
+.nav-link {
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.nav-link:hover {
+  background-color: #232529 !important;
+}
+
+.chat-history-menu .dropdown-item {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  color: #eee;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.chat-history-menu .dropdown-item:hover {
+  background: #393b40;
+}
+.chat-history-menu .text-danger {
+  color: #ff4957 !important;
+}
